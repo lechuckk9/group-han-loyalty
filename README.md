@@ -1,16 +1,15 @@
-# group_han_loyalty_app
+# release
 
-A new Flutter project.
+<!-- Consider adding the --obfuscate and --split-debug-info flags to obfuscate your Dart code to make it more difficult to reverse engineer. -->
 
-## Getting Started
+<!-- Run flutter build ipa to produce an Xcode build archive (.xcarchive file) in your project's build/ios/archive/ directory and an App Store app bundle (.ipa file) in build/ios/ipa.  -->
 
-This project is a starting point for a Flutter application.
+> flutter build ipa
 
-A few resources to get you started if this is your first Flutter project:
+Then:
+To upload to the App Store either:
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+1. Drag and drop the "build/ios/ipa/\_.ipa" bundle into the Apple Transporter macOS app
+   https://apps.apple.com/us/app/transporter/id1450874784
+2. Run "xcrun altool --upload-app --type ios -f build/ios/ipa/\_.ipa --apiKey your_api_key --apiIssuer your_issuer_id".
+   See "man altool" for details about how to authenticate with the App Store Connect API key.
