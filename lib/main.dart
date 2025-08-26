@@ -1,6 +1,45 @@
 import 'package:flutter/material.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
+import 'firebase_options.dart';
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+
+  // Permissions (iOS)
+  // await FirebaseMessaging.instance.requestPermission();
+
+  FirebaseMessaging messaging = FirebaseMessaging.instance;
+  NotificationSettings settings = await messaging.requestPermission(
+    alert: true,
+    announcement: false,
+    badge: true,
+    carPlay: false,
+    criticalAlert: false,
+    provisional: false,
+    sound: true,
+  );
+  debugPrint('User granted permission: ${settings.authorizationStatus}');
+
+  // For apple platforms, ensure the APNS token is available before making any FCM plugin API calls
+  final apnsToken = await FirebaseMessaging.instance.getAPNSToken();
+  if (apnsToken != null) {
+    debugPrint('Token fetch on init: $apnsToken');
+    // log fcm token too
+    debugPrint(
+      'FCM Token fetch on init: ${await FirebaseMessaging.instance.getToken()}',
+    );
+  }
+
+  FirebaseMessaging.instance.onTokenRefresh
+      .listen((fcmToken) {
+        debugPrint('FCM onTokenRefresh: $fcmToken');
+      })
+      .onError((err) {
+        debugPrint('Error FCM onTokenRefresh: $err');
+      });
+
   runApp(const MyApp());
 }
 

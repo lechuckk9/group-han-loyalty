@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "195842633637",
+    "project_id": "group-han-loyalty-2dc9c",
+    "storage_bucket": "group-han-loyalty-2dc9c.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:195842633637:android:2015e695a92bc41a4ac24c",
+        "android_client_info": {
+          "package_name": "com.initx.group_han_loyalty_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBQFS8_0uL1fU8__kYgX-cokkxpbW7vLeI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
